@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservation</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+<style>
+     .container {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #e3e3e3;
+      position: relative;
+    }
+
+    .image-section {
+      flex: 1 1 50%;
+    }
+
+    .image-section img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .details-section {
+      flex: 1 1 50%;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .details-section h1 {
+      margin: 0;
+      font-size: 2em;
+      color: #222;
+    }
+
+    .details-section p {
+      margin: 10px 0;
+      font-size: 1em;
+      color: #555;
+    }
+
+    .details-section hr {
+      margin: 20px 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    .details-section .info {
+      font-size: 1em;
+      line-height: 1.6;
+    }
+
+    .cost {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .rating {
+      color: #ffdb58;
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      border-top: 2px solid #ccc;
+      background-color: #f9f9f9;
+      padding: 15px 0;
+      font-weight: 600;
+      font-size: 1.1em;
+    }
+
+    .bottom-nav a {
+      text-decoration: none;
+      color: #222;
+      transition: 0.3s;
+    }
+
+    .bottom-nav a:hover {
+      color: #b8860b;
+    }
+
+    .heart {
+      position: absolute;
+      right: 40px;
+      top: 40px;
+      font-size: 24px;
+      color: goldenrod;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .details-section {
+        padding: 20px;
+      }
+    }
+    
+    header {
+      background-color: #B89C65;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 1.8em;
+      font-weight: bold;
+    }
+
+    /* ---- CATEGORY TABS ---- */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #fff;
+      gap: 40px;
+      padding: 20px 0;
+      border-bottom: 2px solid #eee;
+    }
+
+    .tab {
+      font-weight: 600;
+      font-size: 1.2em;
+      letter-spacing: 1px;
+      cursor: pointer;
+      color: #222;
+      position: relative;
+      padding: 10px 20px;
+      border-radius: 10px;
+      transition: all 0.3s;
+    }
+
+    .tab:hover {
+      color: #b8860b;
+    }
+
+    .tab.active {
+      background-color: #B89C65;
+      color: #fff;
+    }
+
+    /* ---- MENU CARDS ---- */
+    .menu-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px;
+    }
+
+    .menu-card {
+      width: 300px;
+      background-color: #fff6ec;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+      position: relative;
+    }
+
+    .menu-card:hover {
+      transform: scale(1.03);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .menu-info {
+      padding: 15px 20px;
+    }
+
+    .menu-info h3 {
+      margin: 0;
+      font-size: 1.3em;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .menu-info h3 .heart {
+      color: goldenrod;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .price {
+      margin-top: 8px;
+      font-size: 1.1em;
+      color: #222;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .price span {
+      font-weight: 600;
+    }
+
+    .add-btn {
+      background-color: #B89C65;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 85%;
+      display: block;
+      margin: 15px auto 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .add-btn:hover {
+      background-color: #9b740a;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      .menu-container {
+        padding: 20px;
+        gap: 20px;
+      }
+
+      .menu-card {
+        width: 100%;
+      }
+    }
+.heart {
+  cursor: pointer;
+  color: gray;
+  transition: color 0.3s ease;
+}
+
+.heart.active {
+  color: red;
+}
+
+</style>
+</head>
+<body>
+
+
+ <nav class="navbar">
+    <div class="menu-icon" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="newindex.html">Home</a></li>
+      <li><a href="reservation.html"class="active">Reservation</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="contact.html">Contact us</a></li>
+      <li><a href="help.html">Help</a></li>
+    </ul>
+  </nav>
+<section class="search-section">
+  <!-- Logo -->
+  <div class="search-logo">
+    <span class="logo"><span>Book</span>mytable</span>
+    <p>Never wait for your meal</p>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-box">
+    <input type="text" placeholder="Search">
+    <button><i class="fas fa-search"></i></button>
+  </div>
+
+  <!-- Icons + Profile -->
+  <div class="icons-section">
+    <i class="fas fa-bell"></i>
+
+    <!-- Headset icon with link -->
+    <a href="contact.html" title="Contact Us">
+      <i class="fas fa-headset"></i>
+    </a>
+
+    <!-- Heart icon with link -->
+    <a href="favorites.html" title="Favorites">
+      <i class="fas fa-heart"></i>
+    </a>
+
+    <img src="image/Photo by Dani.png" alt="Profile" class="profile-pic">
+  </div>
+</section>
+
+
+  <div class="container">
+    <div class="image-section">
+      <img src="image/Frame 30681.png" alt="Grant Buffet Restaurant">
+    </div>
+
+    <div class="details-section">
+      <div class="heart">♡</div>
+      <h1>Grant Buffet</h1>
+      <p>Upper Ground Floor, East court, Phoenix Market City,<br>Viman Nagar, Chennai.</p>
+      <hr>
+      <div class="info">
+        <p>North Indian, Mohali, Italian, BBQ</p>
+        <p class="cost">Cost for two: Rs. 1000</p>
+        <div class="rating">★★★★★</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <a href="reserveoverview.html">Overview Restaurant</a>
+    <a href="menu.html">Menu Card</a>
+  </div>
+
+
+
+ <header>Grant Buffet - Menu</header>
+
+  <!-- Category Tabs -->
+  <div class="tabs">
+    <div class="tab">Starters</div>
+    <div class="tab">Main course</div>
+    <div class="tab active">Desserts</div>
+    <div class="tab">Beverages</div>
+  </div>
+
+  <!-- Menu Items -->
+  <div class="menu-container">
+    <div class="menu-card">
+      <img src="image/unsplash_O-hiJTQDa0I.png" alt="Panno Catto">
+      <div class="menu-info">
+        <h3>Panno Catto <i class="fas fa-heart heart-icon" onclick="toggleHeart(this)"></i></h3>
+        <div class="price">₹ <span>240</span></div>
+        <button class="add-btn" onclick="window.location.href='favorites.html'">Add Item</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="image/unsplash_jq02JcjxDik.png" alt="Brownie Ice">
+      <div class="menu-info">
+        <h3>Brownie Ice <i class="fas fa-heart heart-icon" onclick="toggleHeart(this)"></i></h3>
+        <div class="price">₹ <span>280</span></div>
+        <button class="add-btn">Add Item</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="image/unsplash_dpKWiCh7g0U.png" alt="Cheese Cake">
+      <div class="menu-info">
+        <h3>Cheese Cake<i class="fas fa-heart heart-icon" onclick="toggleHeart(this)"></i></h3>
+        <div class="price">₹ <span>280</span></div>
+        <button class="add-btn">Add Item</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="menu-container">
+    <div class="menu-card">
+      <img src="image/unsplash_4doynaKi3N8.png" alt="Panno Catto">
+      <div class="menu-info">
+        <h3>Apple Pie <i class="fas fa-heart heart-icon" onclick="toggleHeart(this)"></i></h3>
+        <div class="price">₹ <span>240</span></div>
+        <button class="add-btn">Add Item</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="image/unsplash_jKCy1UKE-4Y.png" alt="Brownie Ice">
+      <div class="menu-info">
+        <h3>Gulab Jamun <i class="fas fa-heart heart-icon" onclick="toggleHeart(this)"></i></h3>
+        <div class="price">₹ <span>280</span></div>
+        <button class="add-btn">Add Item</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="image/unsplash_pkR5R4tcTq8.png" alt="Cheese Cake">
+      <div class="menu-info">
+        <h3>Creme Bruele <i class="fas fa-heart heart-icon" onclick="toggleHeart(this)"></i></h3>
+        <div class="price">₹ <span>280</span></div>
+        <button class="add-btn">Add Item</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function toggleHeart(icon) {
+    icon.classList.toggle("active");
+  }
+</script>
+
+
+
+
+
+
+  
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-column">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Customer Reviews</a></li>
+        <li><a href="#">Add Your Restaurant</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Policy Info</h3>
+      <ul>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Cookies Policy</a></li>
+        <li><a href="#">Cancellation Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Cities</h3>
+      <ul>
+        <li><a href="#">Chennai</a></li>
+        <li><a href="#">Bangalore</a></li>
+        <li><a href="#">Hyderabad</a></li>
+        <li><a href="#">Mumbai</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Help</h3>
+      <ul>
+        <li><a href="#">Booking Status</a></li>
+        <li><a href="#">Add Restaurant</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="footer-divider">
+
+<div class="footer-locations">
+  <div class="location-column">
+    <p>Restaurant in Chennai</p>
+    <p>Restaurant in Pune</p>
+  </div>
+
+  <div class="location-column">
+    <p>Restaurant in Bangalore</p>
+    <p>Restaurant in Kolkata</p>
+  </div>
+
+  <div class="location-column">
+    <p>Restaurant in Hyderabad</p>
+    <p>Restaurant in Mumbai</p>
+  </div>
+</div>
+
+
+  <div class="footer-bottom">
+    <p style="margin-left: 30%;">© 2025 <strong>Book My Table.Co.in.</strong> All rights reserved.</p> <br>
+      <div class="footer-social">
+    <a href="#">
+      <img src="image/facebook-removebg-preview.png" alt="Facebook">
+    </a>
+    <a href="#">
+      <img src="image/twitter-removebg-preview (1).png" alt="Twitter">
+    </a>
+    <a href="#">
+      <img src="image/instagram-removebg-preview.png" alt="Instagram">
+    </a>
+  </div>
+    <div class="contact-info">
+      <p><i class="fas fa-phone"></i> (123) 8940-985498</p>
+      <p><i class="fas fa-envelope"></i> Info@Bookmytable.com</p>
+      <p><i class="fas fa-map-marker-alt"></i> Chennai 54375387</p>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

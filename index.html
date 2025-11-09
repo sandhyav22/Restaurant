@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Index</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+</head>
+<body>
+
+
+ <nav class="navbar">
+    <div class="menu-icon" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+
+<ul class="nav-links" id="navLinks">
+  <li><a href="index.html" class="active">Home</a></li>
+  <li><a href="reservation.html">Reservation</a></li>
+  <li><a href="blog.html">Blog</a></li>
+  <li><a href="about.html">About us</a></li>
+  <li><a href="contact.html">Contact us</a></li>
+  <li><a href="help.html">Help</a></li>
+</ul>
+  </nav>
+
+
+  <!-- Search Section -->
+<section class="search-section">
+  <div class="search-logo">
+    <span class="logo"><span>Book</span>mytable</span>
+    <p>Never wait for your meal</p>
+  </div>
+
+  <div class="search-box">
+    <input type="text" placeholder="Search restaurants, cuisines...">
+    <button><i class="fas fa-search"></i></button>
+  </div>
+
+  <button class="register-btn" onclick="openLogin()">Register</button>
+</section>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="overlay">
+      <h2>Book Table at your favourite restaurant and</h2>
+    <h3>get served instantly</h3> 
+    </div>
+  </section>
+
+<div id="loginModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+
+    <div class="modal-left">
+      <h2>Register Free!</h2>
+      <!-- <form> changed to include onsubmit -->
+      <form onsubmit="goToLoginPage(event)">
+        <input type="email" placeholder="Enter your e-mail" required>
+        <input type="password" placeholder="Password" required>
+        <!-- keep type="submit" but remove onclick -->
+       <button type="button" class="login-btn" onclick="goToLoginPage(event)">Login</button>
+        <div class="forgot">
+          <a href="#">Forgot your password?</a>
+        </div>
+
+        <div class="divider">Sign Up Using</div>
+
+        <div class="social-icons">
+          <button type="button">
+            <img src="image/google-removebg-preview.png" alt="Google">
+          </button>
+          <button type="button">
+            <img src="image/facebook-removebg-preview.png" alt="Facebook">
+          </button>
+          <button type="button">
+            <img src="image/instagram-removebg-preview.png" alt="Instagram">
+          </button>
+          <button type="button">
+            <img src="image/twitter-removebg-preview (1).png" alt="Twitter">
+          </button>
+        </div>
+
+        <p class="create-account">
+          Don’t have an account?
+          <a href="#" onclick="switchToSignup()">Create New Account</a>
+        </p>
+      </form>
+    </div>
+
+    <div class="modal-right">
+      <img src="image/unsplash_rgzoI430PBs.png" alt="Restaurant">
+    </div>
+  </div>
+</div>
+
+<!-- Signup Modal -->
+<div id="signupModal" class="modal" style="display:none;">
+  <div class="modal-content1">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+
+    <div class="modal-right1">
+      <h2>Sign Up</h2>
+      <!-- use onsubmit here too -->
+      <form onsubmit="goToSignupPage(event)">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <!-- keep type="submit" but remove onclick -->
+        <button type="button" class="login-btn" onclick="goToSignupPage(event)">Sign Up</button>
+
+        <p class="create-account">
+          Already have an account?
+          <a href="#" onclick="switchToLogin()">Log in</a>
+        </p>
+      </form>
+    </div>
+
+    <div class="modal-left1">
+      <img src="image/Frame 30679.png" alt="Restaurant Table">
+    </div>
+  </div>
+</div>
+
+<script>
+  // ✅ Open modals
+  function openLogin() {
+    document.getElementById("loginModal").style.display = "flex";
+  }
+
+  function openSignup() {
+    document.getElementById("signupModal").style.display = "flex";
+  }
+
+  // ✅ Switch between modals
+  function switchToSignup() {
+    document.getElementById("loginModal").style.display = "none";
+    document.getElementById("signupModal").style.display = "flex";
+  }
+
+  function switchToLogin() {
+    document.getElementById("signupModal").style.display = "none";
+    document.getElementById("loginModal").style.display = "flex";
+  }
+
+  // ✅ Close modals
+  function closeModal() {
+    document.getElementById("loginModal").style.display = "none";
+    document.getElementById("signupModal").style.display = "none";
+  }
+
+  // ✅ Close modal when clicking outside
+  window.onclick = function(event) {
+    if (event.target.classList.contains("modal")) {
+      closeModal();
+    }
+  }
+
+  // ✅ Redirect after login or signup
+  function goToLoginPage(event) {
+    event.preventDefault(); // Prevent form reload
+    window.location.href = "newindex.html"; // Redirect to your page
+  }
+
+  function goToSignupPage(event) {
+    event.preventDefault();
+    window.location.href = "newindex.html";
+  }
+</script>
+
+
+<br>
+   <h1 style=" font-size: 36px; text-align: center;">Explore restaurant your city</h1>
+<section class="slider-section" onclick="window.location.href='explore.html'" >
+ 
+  <div class="image-slider">
+    
+      <div class="slide">
+      <img src="image/unsplash_AGdxYn7e-5Q.png" alt="Restaurant 1">
+      <h3>Hyderabad</h3>
+    </div>
+    <div class="slide">
+      <img src="image/unsplash_tsB97NwNX28.png" alt="Restaurant 2">
+      <h3>Chennai</h3>
+    </div>
+    <div class="slide">
+      <img src="image/unsplash_AGdxYn7e-5Q.png" alt="Restaurant 3">
+      <h3>Bangalore</h3>
+    </div>
+    <div class="slide">
+      <img src="image/unsplash_0sFJETeW64k.png" alt="Restaurant 4">
+      <h3>Mumbai</h3>
+    </div>
+  </div>
+  <br> <br> <br>
+    <div class="image-slider">
+    
+      <div class="slide">
+      <img src="image/unsplash_AGdxYn7e-5Q.png" alt="Restaurant 1">
+      <h3>Hyderabad</h3>
+    </div>
+    <div class="slide">
+      <img src="image/unsplash_tsB97NwNX28.png" alt="Restaurant 2">
+      <h3>Chennai</h3>
+    </div>
+    <div class="slide">
+      <img src="image/unsplash_AGdxYn7e-5Q.png" alt="Restaurant 3">
+      <h3>Bangalore</h3>
+    </div>
+    <div class="slide">
+      <img src="image/unsplash_0sFJETeW64k.png" alt="Restaurant 4">
+      <h3>Mumbai</h3>
+    </div>
+  </div>
+
+</section>
+
+
+<br>
+<section class="card-section">
+  <h2 class="section-title">How it Works</h2>
+
+  <div class="card-container">
+    <div class="card">
+      <img src="image/search.png" alt="Restaurant 1">
+      <h3>Search restaurent</h3>
+    </div>
+
+    <div class="card">
+      <img src="image/calender.png" alt="Restaurant 2">
+      <h3>Select date/time</h3>
+    </div>
+
+    <div class="card">
+      <img src="image/table.png" alt="Restaurant 3">
+      <h3>Reserve your table</h3>
+    </div>
+
+    <div class="card">
+      <img src="image/serve.png" alt="Restaurant 4">
+      <h3>Get served instantly</h3>
+    </div>
+  </div>
+</section>
+  <section class="hero1">
+    <div class="overlay1">
+      <h2>Customer Reviews</h2>
+    </div>
+  </section>
+  <section class="review-section">
+
+  <div class="review-container">
+    <!-- Review Card 1 -->
+    <div class="review-card">
+      <img src="image/Photo by Patrick T'Kindt.png" alt="User 1" class="profile-pic">
+      <h3>Aman P.</h3>
+      <div class="stars">
+        ★★★★★
+      </div>
+      <p class="review-text">
+       Great and excellent service
+      </p>
+    </div>
+
+    <!-- Review Card 2 -->
+    <div class="review-card">
+      <img src="image/Photo by Lesly Juarez.png" alt="User 2" class="profile-pic">
+      <h3>David.P</h3>
+      <div class="stars">
+        ★★★★★
+      </div>
+      <p class="review-text">
+        Great and excellent service
+      </p>
+    </div>
+
+    <!-- Review Card 3 -->
+    <div class="review-card">
+      <img src="image/Photo by H Liu.png" alt="User 3" class="profile-pic">
+      <h3>Gopi.P</h3>
+      <div class="stars">
+        ★★★★★
+      </div>
+      <p class="review-text">
+        Flexible Service
+      </p>
+    </div>
+  </div>
+</section>
+<section class="subscribe-section">
+  <div class="subscribe-container">
+    <!-- Left Image -->
+    <div class="subscribe-image">
+      <img src="image/map.png" alt="Subscribe">
+    </div>
+
+    <!-- Right Content -->
+    <div class="subscribe-content">
+      <h2>Get offers in our Inbox</h2>
+     
+
+      <div class="subscribe-form">
+        <input type="email" id="emailInput" placeholder="Enter your email" required>
+        <button type="button" id="subscribeBtn">Subscribe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Popup -->
+  <div id="successPopup" class="popup">
+    <div class="popup-content">
+      <p>✅ Thank you for subscribing!</p>
+      <button onclick="closePopup()">Close</button>
+    </div>
+  </div>
+</section>
+<script>
+    
+  const subscribeBtn = document.getElementById('subscribeBtn');
+  const successPopup = document.getElementById('successPopup');
+  const emailInput = document.getElementById('emailInput');
+
+  subscribeBtn.addEventListener('click', () => {
+    if (emailInput.value.trim() !== "") {
+      successPopup.style.display = 'flex';
+      emailInput.value = "";
+    } else {
+      alert("Please enter a valid email address.");
+    }
+  });
+
+  function closePopup() {
+    successPopup.style.display = 'none';
+  }
+</script>
+
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-column">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Customer Reviews</a></li>
+        <li><a href="#">Add Your Restaurant</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Policy Info</h3>
+      <ul>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Cookies Policy</a></li>
+        <li><a href="#">Cancellation Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Cities</h3>
+      <ul>
+        <li><a href="#">Chennai</a></li>
+        <li><a href="#">Bangalore</a></li>
+        <li><a href="#">Hyderabad</a></li>
+        <li><a href="#">Mumbai</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Help</h3>
+      <ul>
+        <li><a href="#">Booking Status</a></li>
+        <li><a href="#">Add Restaurant</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="footer-divider">
+
+<div class="footer-locations">
+  <div class="location-column">
+    <p>Restaurant in Chennai</p>
+    <p>Restaurant in Pune</p>
+  </div>
+
+  <div class="location-column">
+    <p>Restaurant in Bangalore</p>
+    <p>Restaurant in Kolkata</p>
+  </div>
+
+  <div class="location-column">
+    <p>Restaurant in Hyderabad</p>
+    <p>Restaurant in Mumbai</p>
+  </div>
+</div>
+
+
+  <div class="footer-bottom">
+    <p style="margin-left: 30%;">© 2025 <strong>Book My Table.Co.in.</strong> All rights reserved.</p> <br>
+      <div class="footer-social">
+    <a href="#">
+      <img src="image/facebook-removebg-preview.png" alt="Facebook">
+    </a>
+    <a href="#">
+      <img src="image/twitter-removebg-preview (1).png" alt="Twitter">
+    </a>
+    <a href="#">
+      <img src="image/instagram-removebg-preview.png" alt="Instagram">
+    </a>
+  </div>
+    <div class="contact-info">
+      <p><i class="fas fa-phone"></i> (123) 8940-985498</p>
+      <p><i class="fas fa-envelope"></i> Info@Bookmytable.com</p>
+      <p><i class="fas fa-map-marker-alt"></i> Chennai 54375387</p>
+    </div>
+  </div>
+</footer>
+<script src="script.js">
+
+</script>
+</body>
+</html>

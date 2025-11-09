@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservation Success</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+<style>
+      .Container {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f6e8d9; /* soft beige tone */
+      color: #1d1d1d;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+    }
+    .checkmark-circle {
+      background-color: #c59a5a; /* warm brown/gold tone */
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 25px;
+      animation: popIn 0.6s ease-out;
+    }
+
+    .checkmark {
+      font-size: 40px;
+      color: white;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    .email-box {
+      font-weight: 600;
+      color: #000;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .checkmark-circle {
+        width: 65px;
+        height: 65px;
+      }
+      h2 {
+        font-size: 20px;
+      }
+      p {
+        font-size: 15px;
+      }
+      .email-box {
+        font-size: 16px;
+      }
+    }
+</style>
+</head>
+<body>
+
+
+ <nav class="navbar">
+    <div class="menu-icon" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="newindex.html">Home</a></li>
+      <li><a href="reservation.html">Reservation</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="contact.html">Contact us</a></li>
+      <li><a href="help.html">Help</a></li>
+    </ul>
+  </nav>
+<section class="search-section">
+  <!-- Logo -->
+  <div class="search-logo">
+    <span class="logo"><span>Book</span>mytable</span>
+    <p>Never wait for your meal</p>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-box">
+    <input type="text" placeholder="Search">
+    <button><i class="fas fa-search"></i></button>
+  </div>
+
+  <!-- Icons + Profile -->
+  <div class="icons-section">
+    <i class="fas fa-bell"></i>
+
+    <!-- Headset icon with link -->
+    <a href="contact.html" title="Contact Us">
+      <i class="fas fa-headset"></i>
+    </a>
+
+    <!-- Heart icon with link -->
+    <a href="favorites.html" title="Favorites">
+      <i class="fas fa-heart"></i>
+    </a>
+
+    <img src="image/Photo by Dani.png" alt="Profile" class="profile-pic">
+  </div>
+</section>
+<div class="Container">
+<div class="checkmark-circle">
+    <span class="checkmark">&#10003;</span>
+  </div>
+
+  <h2>Reservation Confirmed</h2>
+  <p>Your table has been reserved.</p>
+
+<p><strong>A confirmation email has been sent to:</strong></p>
+  <div class="email-box" id="userEmail">Loading...</div>
+</div>
+   <script>
+    // Retrieve email stored earlier
+    const email = localStorage.getItem("reservationEmail");
+
+    const emailDisplay = document.getElementById("userEmail");
+    if (email) {
+      emailDisplay.textContent = email;
+    } else {
+      emailDisplay.textContent = "No email found";
+    }
+  </script>
+
+<div class="banner">
+  <img src="image/unsplash_iqde_OqSVM8.png" alt="Restaurant Banner">
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-column">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Customer Reviews</a></li>
+        <li><a href="#">Add Your Restaurant</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Policy Info</h3>
+      <ul>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Cookies Policy</a></li>
+        <li><a href="#">Cancellation Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Cities</h3>
+      <ul>
+        <li><a href="#">Chennai</a></li>
+        <li><a href="#">Bangalore</a></li>
+        <li><a href="#">Hyderabad</a></li>
+        <li><a href="#">Mumbai</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Help</h3>
+      <ul>
+        <li><a href="#">Booking Status</a></li>
+        <li><a href="#">Add Restaurant</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="footer-divider">
+
+<div class="footer-locations">
+  <div class="location-column">
+    <p>Restaurant in Chennai</p>
+    <p>Restaurant in Pune</p>
+  </div>
+
+  <div class="location-column">
+    <p>Restaurant in Bangalore</p>
+    <p>Restaurant in Kolkata</p>
+  </div>
+
+  <div class="location-column">
+    <p>Restaurant in Hyderabad</p>
+    <p>Restaurant in Mumbai</p>
+  </div>
+</div>
+
+
+  <div class="footer-bottom">
+    <p style="margin-left: 30%;">© 2025 <strong>Book My Table.Co.in.</strong> All rights reserved.</p> <br>
+      <div class="footer-social">
+    <a href="#">
+      <img src="image/facebook-removebg-preview.png" alt="Facebook">
+    </a>
+    <a href="#">
+      <img src="image/twitter-removebg-preview (1).png" alt="Twitter">
+    </a>
+    <a href="#">
+      <img src="image/instagram-removebg-preview.png" alt="Instagram">
+    </a>
+  </div>
+    <div class="contact-info">
+      <p><i class="fas fa-phone"></i> (123) 8940-985498</p>
+      <p><i class="fas fa-envelope"></i> Info@Bookmytable.com</p>
+      <p><i class="fas fa-map-marker-alt"></i> Chennai 54375387</p>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

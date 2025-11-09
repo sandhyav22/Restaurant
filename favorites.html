@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorites</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+</head>
+<body>
+
+
+ <nav class="navbar">
+    <div class="menu-icon" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="newindex.html">Home</a></li>
+      <li><a href="reservation.html">Reservation</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="contact.html">Contact us</a></li>
+      <li><a href="help.html">Help</a></li>
+    </ul>
+  </nav>
+<section class="search-section">
+  <!-- Logo -->
+  <div class="search-logo">
+    <span class="logo"><span>Book</span>mytable</span>
+    <p>Never wait for your meal</p>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-box">
+    <input type="text" placeholder="Search">
+    <button><i class="fas fa-search"></i></button>
+  </div>
+
+  <!-- Icons + Profile -->
+  <div class="icons-section">
+    <i class="fas fa-bell"></i>
+
+    <!-- Headset icon with link -->
+    <a href="contact.html" title="Contact Us">
+      <i class="fas fa-headset"></i>
+    </a>
+
+    <!-- Heart icon with link -->
+    <a href="favorites.html" title="Favorites">
+      <i class="fas fa-heart"></i>
+    </a>
+
+    <img src="image/Photo by Dani.png" alt="Profile" class="profile-pic">
+  </div>
+</section>
+<section class="about">
+    <h1>Our Whitelist</h1><br><br>
+    <section class="restaurant-card1">
+  <div class="card-image1">
+    <img src="image/Frame 30680.png" alt="Restaurant Image">
+  </div>
+
+  <div class="card-content1">
+    <div class="card-header1">
+      <div>
+        <h2>Grant Buffet</h2>
+        <p>Upper Ground Floor, East court, Phoenix Market City,</p>
+        <p>Viman nagar, Chennai.</p>
+      </div>
+      <i class="fas fa-heart heart-icon" onclick="toggleHeart(this)"></i>
+    </div>
+
+  <br><br>
+
+    <p class="cuisine1" style=" font-size: 1.2rem;">North Indian, Mohali, Italian, BBQ</p>
+    <p class="cost-text1" style=" font-size: 1.2rem;">Cost for two:</p>
+
+    <div class="price-rating">
+      <p class="price">Rs.1000</p>
+      <div class="rating">
+        <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+      </div>
+    </div>
+    <p style=" font-size: 1.2rem;margin-left: 75%;">Add More +</p>
+  </div>
+
+</section>
+  <button class="show-btn">Show More</button>
+ </section>
+
+ <script>
+  function toggleHeart(icon) {
+    icon.classList.toggle("active");
+  }
+</script>
+<br>
+  <h2 style=" text-align: center;">Menu Item Whitelist</h2>
+
+  <div class="menu-container">
+    <!-- Left (Image + Details) -->
+    <div class="menu-item">
+      <img src="image/unsplash_O-hiJTQDa0I.png" alt="Panno Catto">
+      <div class="menu-details">
+        <i class="fa-regular fa-heart heart" onclick="toggleHeart(this)"></i>
+        <h3>Panno Catto</h3>
+        <p>North Indian, Mohali, Italian, BBQ</p>
+        <div class="price">₹ 240</div>
+        <div class="add-more" onclick="window.location.href='menu.html'"> Add more <span style="margin-left:5px;">+</span></div>
+      </div>
+    </div>
+
+    <!-- Right (Order Review) -->
+    <div class="order-review">
+      <h3>Order Review</h3>
+      <p>Table Price: Rs: 1000</p>
+      <p>Menu Price: Rs: 240</p>
+      <p class="total">Total: <span>1240</span></p>
+      <button class="reserve-btn" onclick="window.location.href='book.html'">Reserve to Pay</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleHeart(icon) {
+      icon.classList.toggle('fa-regular');
+      icon.classList.toggle('fa-solid');
+      icon.classList.toggle('active');
+    }
+  </script>
